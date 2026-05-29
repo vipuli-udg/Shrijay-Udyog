@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shrijay Udyog – Precision Sheet Metal Components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --steel: #1B3A5C;
+    --orange: #E85D04;
+    --orange-light: #F48C06;
+    --silver: #B0BEC5;
+    --light: #F0F4F8;
+    --white: #FFFFFF;
+    --text-dark: #1a1a2e;
+    --text-muted: #607d8b;
+    --card-bg: #F7F9FB;
+    --border: #DDE3EA;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 1.4rem;
+    color: var(--white); letter-spacing: 0.04em;
+  }
+  .nav-logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--silver); text-decoration: none;
+    font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-badge {
+    background: var(--orange);
+    color: white; font-size: 0.7rem; font-weight: 700;
+    padding: 4px 10px; border-radius: 2px; letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 48px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(232,93,4,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,93,4,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-accent-line {
+    position: absolute; top: 0; left: 0; width: 6px; height: 100%;
+    background: linear-gradient(180deg, var(--orange), var(--orange-light), transparent);
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(232,93,4,0.15);
+    border: 1px solid rgba(232,93,4,0.3);
+    color: var(--orange-light);
+    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600;
+    padding: 6px 16px; border-radius: 2px;
+    margin-bottom: 32px;
+    width: fit-content;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-tag::before { content: '●'; font-size: 0.5rem; }
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 800; line-height: 0.92;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero-title .accent { color: var(--orange); display: block; }
+  .hero-sub {
+    font-size: 1.15rem; color: var(--silver); font-weight: 300;
+    max-width: 560px; line-height: 1.7;
+    margin-bottom: 48px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-stats {
+    display: flex; gap: 48px; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .stat-item { position: relative; }
+  .stat-item::after {
+    content: '';
+    position: absolute; right: -24px; top: 50%; transform: translateY(-50%);
+    height: 40px; width: 1px; background: rgba(255,255,255,0.12);
+  }
+  .stat-item:last-child::after { display: none; }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.8rem; font-weight: 800; color: var(--white); line-height: 1;
+  }
+  .stat-num span { color: var(--orange); }
+  .stat-label { font-size: 0.78rem; color: var(--silver); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 96px 48px; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--orange); font-weight: 700;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::before { content: ''; display: block; width: 28px; height: 2px; background: var(--orange); }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; color: var(--navy);
+    letter-spacing: -0.01em; line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .section-desc {
+    color: var(--text-muted); font-size: 1rem; font-weight: 300;
+    max-width: 560px; line-height: 1.7; margin-bottom: 56px;
+  }
+  .max-w { max-width: 1200px; margin: 0 auto; }
+
+  /* ─── ABOUT US ─── */
+  #about { background: var(--light); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;
+  }
+  .about-facts { display: flex; flex-direction: column; gap: 0; }
+  .fact-row {
+    display: flex; padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 20px;
+  }
+  .fact-row:first-child { border-top: 1px solid var(--border); }
+  .fact-key {
+    font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--text-muted); font-weight: 600; min-width: 160px; padding-top: 2px;
+  }
+  .fact-val { font-weight: 500; color: var(--navy); font-size: 0.95rem; }
+  .about-highlight-box {
+    background: var(--navy);
+    color: white;
+    padding: 40px;
+    border-radius: 4px;
+    position: relative; overflow: hidden;
+  }
+  .about-highlight-box::before {
+    content: '';
+    position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+    background: var(--orange);
+  }
+  .about-highlight-box h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem; font-weight: 700; margin-bottom: 20px;
+    color: var(--orange-light); text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .about-highlight-box p {
+    color: #a0b4c8; font-size: 0.93rem; line-height: 1.75; font-weight: 300;
+  }
+  .cert-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(232,93,4,0.15); border: 1px solid var(--orange);
+    padding: 10px 18px; border-radius: 2px;
+    margin-top: 24px;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--orange-light);
+  }
+
+  /* ─── VISION & MISSION ─── */
+  #vision { background: var(--white); }
+  .vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .vm-card {
+    padding: 48px 40px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    position: relative; overflow: hidden;
+    transition: box-shadow 0.3s, transform 0.3s;
+  }
+  .vm-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.08); transform: translateY(-4px); }
+  .vm-card.vision { background: var(--navy); color: white; border-color: var(--navy); }
+  .vm-card.mission { background: var(--card-bg); }
+  .vm-icon {
+    width: 48px; height: 48px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 24px;
+  }
+  .vm-card.vision .vm-icon { background: rgba(232,93,4,0.2); }
+  .vm-card.mission .vm-icon { background: rgba(13,27,42,0.08); }
+  .vm-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.05em; margin-bottom: 16px;
+  }
+  .vm-card.vision h3 { color: var(--orange); }
+  .vm-card.mission h3 { color: var(--navy); }
+  .vm-card p { font-size: 0.95rem; line-height: 1.8; font-weight: 300; }
+  .vm-card.vision p { color: #a0b4c8; }
+  .vm-card.mission p { color: var(--text-muted); }
+
+  /* ─── PRODUCTS ─── */
+  #products { background: var(--light); }
+  .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .product-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 36px 32px;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .product-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--orange), var(--orange-light));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .product-card:hover::before { transform: scaleX(1); }
+  .product-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.1); transform: translateY(-2px); }
+  .product-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 3rem; font-weight: 800;
+    color: rgba(13,27,42,0.06);
+    line-height: 1; margin-bottom: 12px;
+  }
+  .product-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--navy); margin-bottom: 10px;
+  }
+  .product-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; font-weight: 300; }
+
+  /* ─── PROCESSES ─── */
+  #processes { background: var(--navy); }
+  #processes .section-title { color: var(--white); }
+  #processes .section-desc { color: var(--silver); }
+  .process-list { display: flex; gap: 0; flex-wrap: wrap; }
+  .process-item {
+    flex: 1; min-width: 200px;
+    padding: 40px 32px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+    transition: background 0.3s;
+  }
+  .process-item:hover { background: rgba(232,93,4,0.07); }
+  .process-item:last-child { border-right: none; }
+  .process-step {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--orange); font-weight: 700; margin-bottom: 8px;
+  }
+  .process-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.7rem; font-weight: 800; color: var(--white);
+    text-transform: uppercase; letter-spacing: 0.03em;
+  }
+  .process-desc { font-size: 0.83rem; color: var(--silver); margin-top: 8px; font-weight: 300; line-height: 1.6; }
+
+  /* ─── MACHINERY ─── */
+  #machinery { background: var(--white); }
+  .machinery-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  thead { background: var(--navy); }
+  thead th {
+    padding: 14px 20px; text-align: left;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 0.8rem;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange-light);
+  }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  tbody tr:hover { background: var(--light); }
+  tbody td { padding: 13px 20px; color: var(--text-dark); }
+  tbody tr:last-child { border-bottom: none; }
+
+  /* ─── CUSTOMERS ─── */
+  #customers { background: var(--light); }
+  .customers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .customer-pill {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 24px;
+    font-weight: 600; font-size: 0.88rem; color: var(--navy);
+    display: flex; align-items: center; gap: 12px;
+    transition: all 0.2s;
+  }
+  .customer-pill:hover { border-color: var(--orange); color: var(--orange); box-shadow: 0 4px 16px rgba(232,93,4,0.1); }
+  .customer-pill::before {
+    content: ''; display: block; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--orange); flex-shrink: 0;
+  }
+
+  /* ─── LEAN / 5S ─── */
+  #lean { background: var(--navy); }
+  #lean .section-title { color: var(--white); }
+  #lean .section-desc { color: var(--silver); }
+  .lean-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .lean-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px; padding: 32px 28px;
+    transition: all 0.3s;
+  }
+  .lean-card:hover { background: rgba(232,93,4,0.08); border-color: rgba(232,93,4,0.3); }
+  .lean-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--orange-light); margin-bottom: 10px;
+  }
+  .lean-card p { font-size: 0.85rem; color: #8FAAC0; line-height: 1.65; font-weight: 300; }
+
+  /* ─── KAIZEN ─── */
+  #kaizen { background: var(--white); }
+  .kaizen-cards { display: flex; flex-direction: column; gap: 28px; }
+  .kaizen-card {
+    border: 1px solid var(--border); border-radius: 4px;
+    overflow: hidden; transition: box-shadow 0.3s;
+  }
+  .kaizen-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,0.08); }
+  .kaizen-header {
+    display: grid; grid-template-columns: auto 1fr;
+    align-items: center; gap: 20px;
+    background: var(--light); padding: 20px 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .kaizen-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem; font-weight: 800; color: var(--orange); line-height: 1;
+  }
+  .kaizen-header h3 { font-size: 0.95rem; font-weight: 700; color: var(--navy); }
+  .kaizen-header .meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+  .savings-badge {
+    background: #E8F5E9; color: #2E7D32;
+    font-weight: 700; font-size: 0.82rem;
+    padding: 6px 14px; border-radius: 2px;
+    white-space: nowrap; letter-spacing: 0.02em;
+  }
+  .kaizen-body { padding: 24px 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .ba-block h4 {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em;
+    font-weight: 700; margin-bottom: 10px;
+  }
+  .ba-block.before h4 { color: #c62828; }
+  .ba-block.after h4 { color: #2e7d32; }
+  .ba-block p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; font-weight: 300; }
+  .kaizen-benefits {
+    padding: 16px 28px 24px; background: #FAFBFC;
+    border-top: 1px solid var(--border);
+  }
+  .kaizen-benefits p { font-size: 0.84rem; color: var(--text-muted); line-height: 1.7; font-weight: 300; }
+  .kaizen-benefits strong { color: var(--navy); font-weight: 600; }
+
+  /* ─── ZONES ─── */
+  #zones { background: var(--light); }
+  .zones-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .zone-card {
+    background: var(--white); border: 1px solid var(--border); border-radius: 4px;
+    padding: 24px 20px; text-align: center;
+    transition: all 0.2s;
+  }
+  .zone-card:hover { border-color: var(--orange); box-shadow: 0 4px 16px rgba(232,93,4,0.1); }
+  .zone-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.4rem; font-weight: 800; color: var(--orange); line-height: 1;
+  }
+  .zone-name { font-size: 0.82rem; font-weight: 600; color: var(--navy); margin: 8px 0 4px; }
+  .zone-coord { font-size: 0.75rem; color: var(--text-muted); font-weight: 300; }
+
+  /* ─── COMMITTEE ─── */
+  #committee { background: var(--white); }
+  .members-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .member-card {
+    background: var(--light); border: 1px solid var(--border); border-radius: 4px;
+    padding: 20px; text-align: center; transition: all 0.2s;
+  }
+  .member-card:hover { border-color: var(--navy); }
+  .member-avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 800;
+    color: var(--orange); margin: 0 auto 12px;
+  }
+  .member-name { font-weight: 600; font-size: 0.88rem; color: var(--navy); }
+
+  /* ─── AWARDS ─── */
+  #awards { background: var(--navy); }
+  #awards .section-title { color: var(--white); }
+  #awards .section-desc { color: var(--silver); }
+  .awards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .award-card {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px; padding: 36px 32px;
+    display: flex; gap: 20px; align-items: flex-start;
+    transition: all 0.3s;
+  }
+  .award-card:hover { background: rgba(232,93,4,0.08); border-color: rgba(232,93,4,0.25); }
+  .award-icon { font-size: 2rem; flex-shrink: 0; }
+  .award-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem; font-weight: 700; color: var(--white);
+    text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;
+  }
+  .award-card p { font-size: 0.85rem; color: #8FAAC0; line-height: 1.6; font-weight: 300; }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--light); }
+  .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .contact-block h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--navy); margin-bottom: 20px;
+    padding-bottom: 12px; border-bottom: 2px solid var(--orange);
+  }
+  .contact-row { display: flex; gap: 12px; margin-bottom: 14px; align-items: flex-start; }
+  .contact-icon { font-size: 1rem; margin-top: 2px; color: var(--orange); flex-shrink: 0; }
+  .contact-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+  .contact-text strong { display: block; color: var(--navy); font-weight: 600; margin-bottom: 2px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    padding: 32px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+  footer .foot-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem; font-weight: 800; color: var(--white);
+  }
+  footer .foot-logo span { color: var(--orange); }
+  footer p { font-size: 0.78rem; color: var(--silver); font-weight: 300; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    section { padding: 72px 24px; }
+    #hero { padding: 100px 24px 64px; }
+    .about-grid, .vm-grid, .contact-layout { grid-template-columns: 1fr; gap: 32px; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .customers-grid { grid-template-columns: 1fr 1fr; }
+    .lean-grid { grid-template-columns: 1fr 1fr; }
+    .zones-grid { grid-template-columns: repeat(3, 1fr); }
+    .members-grid { grid-template-columns: repeat(3, 1fr); }
+    .awards-grid { grid-template-columns: 1fr; }
+    .kaizen-body { grid-template-columns: 1fr; gap: 16px; }
+    .process-list { flex-direction: column; }
+    .process-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    footer { flex-direction: column; text-align: center; padding: 24px; }
+  }
+  @media (max-width: 600px) {
+    .hero-stats { flex-direction: column; gap: 24px; }
+    .stat-item::after { display: none; }
+    .products-grid, .customers-grid, .lean-grid { grid-template-columns: 1fr; }
+    .zones-grid { grid-template-columns: 1fr 1fr; }
+    .members-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SHRIJAY <span>UDYOG</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#customers">Clients</a></li>
+    <li><a href="#lean">5S &amp; Lean</a></li>
+    <li><a href="#kaizen">Kaizen</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-badge">ISO 9001:2015</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-accent-line"></div>
+  <div class="max-w">
+    <div class="hero-tag">Est. 1991 · Nashik, Maharashtra</div>
+    <h1 class="hero-title">
+      Precision Sheet Metal
+      <span class="accent">Engineered to Move</span>
+    </h1>
+    <p class="hero-sub">
+      Manufacturing and supply of sheet metal components, press parts, sub-assemblies, 
+      and trimming tools for aluminium pressure die casting — serving India's leading automotive brands.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">34<span>+</span></div>
+        <div class="stat-label">Years of Manufacturing</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Manufacturing Plants</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">9<span>+</span></div>
+        <div class="stat-label">Major Customers</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">400<span>T</span></div>
+        <div class="stat-label">Largest Press Capacity</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT US -->
+<section id="about">
+  <div class="max-w">
+    <div class="section-label">Company Overview</div>
+    <h2 class="section-title">About Us</h2>
+    <p class="section-desc">
+      A Nashik-based precision manufacturer with a proven track record supplying top-tier 
+      automotive OEMs and Tier-1 suppliers since 1991.
+    </p>
+    <div class="about-grid">
+      <div class="about-facts">
+        <div class="fact-row">
+          <div class="fact-key">Organisation</div>
+          <div class="fact-val">Shrijay Udyog (Plant 1) &amp; Vipuli Udyog (Plant 2)</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-key">Plant Address</div>
+          <div class="fact-val">Plot No. C-34, MIDC Ambad, Nashik<br><span style="font-size:0.82rem;color:var(--text-muted);">Also: W-197, MIDC Ambad (new machinery)</span></div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-key">Year Established</div>
+          <div class="fact-val">15th August 1991</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-key">Director</div>
+          <div class="fact-val">Mr. Vijay Joshi</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-key">Key Contact</div>
+          <div class="fact-val">Mr. Ameya Joshi</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-key">Email</div>
+          <div class="fact-val">shrijay.nsk@gmail.com<br>vipuli.nsk@gmail.com</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-key">Phone</div>
+          <div class="fact-val">+91 98223 12898 · +91 92251 01988</div>
+        </div>
+      </div>
+      <div>
+        <div class="about-highlight-box">
+          <h3>Company Profile</h3>
+          <p>
+            Shrijay Udyog has built a strong foundation in manufacturing sheet metal components 
+            for the automotive sector since 1991. Our manufacturing capabilities span press 
+            components, welding (Spot, CO₂ and Projection), CNC wire cutting, and the 
+            manufacturing of trimming tools for aluminium pressure die casting.
+          </p>
+          <p style="margin-top:16px;">
+            We continually invest in advanced machinery to maintain high precision and productivity, 
+            with our newest facilities housing 400T and 320T pneumatic presses.
+          </p>
+          <div class="cert-badge">✓ ISO 9001:2015 Certified</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION & MISSION -->
+<section id="vision">
+  <div class="max-w">
+    <div class="section-label">Our Purpose</div>
+    <h2 class="section-title">Vision &amp; Mission</h2>
+    <p class="section-desc">The values and goals that drive everything we manufacture.</p>
+    <div class="vm-grid">
+      <div class="vm-card vision">
+        <div class="vm-icon">🎯</div>
+        <h3>Vision</h3>
+        <p>
+          To shape the future of mobility by being the most trusted partner in precision 
+          sheet metal solutions — driven by quality, innovation, and timely delivery.
+        </p>
+      </div>
+      <div class="vm-card mission">
+        <div class="vm-icon">⚙️</div>
+        <h3>Mission</h3>
+        <p>
+          At Shrijay Udyog, we engineer dependable, high-quality sheet metal components for 
+          leading automotive brands. Through ISO 9001:2015 standards, process excellence, and 
+          a commitment to on-time delivery, we forge lasting partnerships and deliver performance 
+          that moves the world forward.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="max-w">
+    <div class="section-label">What We Make</div>
+    <h2 class="section-title">Product Portfolio</h2>
+    <p class="section-desc">High-precision components and tooling manufactured to exact client specifications.</p>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-num">01</div>
+        <h3>Press Tools</h3>
+        <p>Progressive and compound press tools engineered for high-volume, consistent output with tight dimensional tolerances.</p>
+      </div>
+      <div class="product-card">
+        <div class="product-num">02</div>
+        <h3>Sheet Metal Press Components</h3>
+        <p>Stamped and formed components in various grades of sheet metal, designed and produced to automotive-grade standards.</p>
+      </div>
+      <div class="product-card">
+        <div class="product-num">03</div>
+        <h3>Aluminium PDC Trimming Tools</h3>
+        <p>Precision trimming tools for aluminium pressure die casting — critical for flash removal and near-net-shape part production.</p>
+      </div>
+      <div class="product-card">
+        <div class="product-num">04</div>
+        <h3>Welded Sub-Assemblies</h3>
+        <p>Spot, CO₂, and projection welded sub-assemblies combining multiple press components into ready-to-install modules.</p>
+      </div>
+      <div class="product-card">
+        <div class="product-num">05</div>
+        <h3>Firewall Station Components</h3>
+        <p>Structural and safety-critical firewall components manufactured to OEM specifications for passenger vehicle applications.</p>
+      </div>
+      <div class="product-card">
+        <div class="product-num">06</div>
+        <h3>CNC Wire-Cut Components</h3>
+        <p>High-accuracy wire-cut profiles used in tooling, jigs, fixtures, and precision die components.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSES -->
+<section id="processes">
+  <div class="max-w">
+    <div class="section-label" style="color:var(--orange)">Manufacturing Capabilities</div>
+    <h2 class="section-title">Core Processes</h2>
+    <p class="section-desc">End-to-end in-house capabilities ensuring quality at every stage.</p>
+    <div class="process-list">
+      <div class="process-item">
+        <div class="process-step">Process 01</div>
+        <div class="process-name">Stamping &amp; Blanking</div>
+        <div class="process-desc">Progressive die stamping on presses from 25T to 400T, including blanking, piercing, bending, and forming.</div>
+      </div>
+      <div class="process-item">
+        <div class="process-step">Process 02</div>
+        <div class="process-name">Welding</div>
+        <div class="process-desc">CO₂ (300A), Projection (50 KVA), and Spot (8 KVA) welding for sub-assembly fabrication.</div>
+      </div>
+      <div class="process-item">
+        <div class="process-step">Process 03</div>
+        <div class="process-name">CNC Wire Cutting</div>
+        <div class="process-desc">High-precision wire EDM for tooling components, die profiles, and intricate part geometries.</div>
+      </div>
+      <div class="process-item">
+        <div class="process-step">Process 04</div>
+        <div class="process-name">Tool Room</div>
+        <div class="process-desc">In-house tool room for press tool maintenance, punch &amp; die grinding, and new tool development.</div>
+      </div>
+      <div class="process-item">
+        <div class="process-step">Process 05</div>
+        <div class="process-name">PDI &amp; Quality</div>
+        <div class="process-desc">Pre-Delivery Inspection with calibrated measuring instruments ensuring 100% conforming supply.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MACHINERY -->
+<section id="machinery">
+  <div class="max-w">
+    <div class="section-label">Equipment</div>
+    <h2 class="section-title">Machinery List</h2>
+    <p class="section-desc">A comprehensive fleet of presses and auxiliary equipment — recently upgraded with 400T and 320T pneumatic presses.</p>
+    <div class="machinery-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Machine</th>
+            <th>Capacity / Spec</th>
+            <th>Type</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Pneumatic Press</td><td>400 T</td><td>H Type</td></tr>
+          <tr><td>2</td><td>Pneumatic Press</td><td>320 T</td><td>C Type</td></tr>
+          <tr><td>3</td><td>Press</td><td>150 T</td><td>H Type (Double Geared)</td></tr>
+          <tr><td>4</td><td>Press</td><td>150 T</td><td>H Type</td></tr>
+          <tr><td>5</td><td>Press</td><td>125 T</td><td>H Type (Hydraulic)</td></tr>
+          <tr><td>6</td><td>Press</td><td>100 T</td><td>C Type</td></tr>
+          <tr><td>7</td><td>Press</td><td>100 T</td><td>C Type</td></tr>
+          <tr><td>8</td><td>Press</td><td>75 T</td><td>C Type</td></tr>
+          <tr><td>9</td><td>Press</td><td>50 T</td><td>C Type</td></tr>
+          <tr><td>10</td><td>Press</td><td>50 T</td><td>C Type</td></tr>
+          <tr><td>11</td><td>Press</td><td>30 T</td><td>C Type</td></tr>
+          <tr><td>12</td><td>Press</td><td>25 T</td><td>C Type</td></tr>
+          <tr><td>13</td><td>Press</td><td>25 T</td><td>C Type</td></tr>
+          <tr><td>14</td><td>Press</td><td>25 T</td><td>C Type</td></tr>
+          <tr><td>15</td><td>Hydraulic Shearing Machine</td><td>4.0 × 3000 mm</td><td>—</td></tr>
+          <tr><td>16</td><td>Mechanical Shearing Machine</td><td>3.0 × 1500 mm</td><td>—</td></tr>
+          <tr><td>17</td><td>Air Compressor</td><td>20 HP</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMERS -->
+<section id="customers">
+  <div class="max-w">
+    <div class="section-label">Clientele</div>
+    <h2 class="section-title">Our Customers</h2>
+    <p class="section-desc">
+      Strong partnerships with India's leading automotive OEMs, Tier-1 suppliers, and industrial conglomerates.
+    </p>
+    <div class="customers-grid">
+      <div class="customer-pill">Mahindra &amp; Mahindra Limited</div>
+      <div class="customer-pill">Hindustan Aeronautics Limited (HAL)</div>
+      <div class="customer-pill">Sharda Motors Private Limited</div>
+      <div class="customer-pill">Mungi Engineers Private Limited</div>
+      <div class="customer-pill">Reliable Autotech Private Limited</div>
+      <div class="customer-pill">JBM Auto Limited</div>
+      <div class="customer-pill">Mahindra CIE Limited</div>
+      <div class="customer-pill">Endurance Technologies Ltd.</div>
+      <div class="customer-pill">ABB India Ltd.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LEAN / 5S -->
+<section id="lean">
+  <div class="max-w">
+    <div class="section-label" style="color:var(--orange)">Operational Excellence</div>
+    <h2 class="section-title">5S &amp; Lean Manufacturing</h2>
+    <p class="section-desc">A structured lean transformation programme driving quality, safety, and efficiency across all shop floor zones.</p>
+    <div class="lean-grid">
+      <div class="lean-card">
+        <h3>5S Implementation</h3>
+        <p>Full 5S rollout across 5 shop floor zones — Welding &amp; Firewall, Press Shop, Tool Room &amp; PDI, Scrap Yard, and CNC — each with a dedicated Zone Co-ordinator.</p>
+      </div>
+      <div class="lean-card">
+        <h3>Daily Work Management (DWM)</h3>
+        <p>Visual DWM boards deployed with a 7-member core committee driving daily performance reviews, target tracking, and structured problem-solving on the shop floor.</p>
+      </div>
+      <div class="lean-card">
+        <h3>Visual Controls &amp; SOPs</h3>
+        <p>Standard Operating Procedures and visual management systems installed across all work stations, enabling operators to self-inspect and maintain process discipline.</p>
+      </div>
+      <div class="lean-card">
+        <h3>Red Tag Activity</h3>
+        <p>Systematic Red Tag campaigns conducted to identify and eliminate non-essential items, freeing up floor area and improving workplace organisation.</p>
+      </div>
+      <div class="lean-card">
+        <h3>Worst Point Photography (WPP)</h3>
+        <p>Before-and-after documentation of critical shop floor areas to drive accountability, track improvements, and sustain 5S discipline over time.</p>
+      </div>
+      <div class="lean-card">
+        <h3>8 Waste Elimination (TIMWOOD)</h3>
+        <p>Active identification and elimination of the 8 wastes — Transportation, Inventory, Motion, Waiting, Overproduction, Overprocessing, Defects, and Non-Utilised Talent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZONES -->
+<section id="zones">
+  <div class="max-w">
+    <div class="section-label">Shop Floor</div>
+    <h2 class="section-title">5S Zone Layout</h2>
+    <p class="section-desc">The shop floor is divided into 5 accountability zones, each with a dedicated Zone Co-ordinator responsible for 5S standards and daily audits.</p>
+    <div class="zones-grid">
+      <div class="zone-card">
+        <div class="zone-num">1</div>
+        <div class="zone-name">Welding &amp; Firewall</div>
+        <div class="zone-coord">Mr. Ratnakar Sonawane</div>
+      </div>
+      <div class="zone-card">
+        <div class="zone-num">2</div>
+        <div class="zone-name">Press Shop</div>
+        <div class="zone-coord">Mr. Bibhishan Kedar</div>
+      </div>
+      <div class="zone-card">
+        <div class="zone-num">3</div>
+        <div class="zone-name">Tool Room &amp; PDI</div>
+        <div class="zone-coord">Mr. Madhukar Dongre</div>
+      </div>
+      <div class="zone-card">
+        <div class="zone-num">4</div>
+        <div class="zone-name">Scrap Yard</div>
+        <div class="zone-coord">Mr. Shrawan Kumar Jha</div>
+      </div>
+      <div class="zone-card">
+        <div class="zone-num">5</div>
+        <div class="zone-name">CNC</div>
+        <div class="zone-coord">Mrs. Mona Singh</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMITTEE -->
+<section id="committee">
+  <div class="max-w">
+    <div class="section-label">Leadership</div>
+    <h2 class="section-title">Core Improvement Committee</h2>
+    <p class="section-desc">The cross-functional team driving 5S, Kaizen, DWM, Visual Controls, and 8 Waste Elimination initiatives company-wide.</p>
+    <div class="members-grid">
+      <div class="member-card">
+        <div class="member-avatar">VJ</div>
+        <div class="member-name">Mr. Vijay Joshi</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">AJ</div>
+        <div class="member-name">Mr. Amey Joshi</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">AG</div>
+        <div class="member-name">Mr. Abhishek Gupta</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">BK</div>
+        <div class="member-name">Mr. Bibhishan Kedar</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">RS</div>
+        <div class="member-name">Mr. Ratnakar Sonavane</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">RS</div>
+        <div class="member-name">Mr. Rangnath Shelke</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">SK</div>
+        <div class="member-name">Mr. Sharwan Kumar Jha</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KAIZEN -->
+<section id="kaizen">
+  <div class="max-w">
+    <div class="section-label">Continuous Improvement</div>
+    <h2 class="section-title">Kaizen Records</h2>
+    <p class="section-desc">Selected kaizen improvements from Nov 2025 demonstrating bottom-up innovation, process enhancement, and safety improvements across the Press Shop.</p>
+
+    <div class="kaizen-cards">
+
+      <!-- K1 -->
+      <div class="kaizen-card">
+        <div class="kaizen-header">
+          <div class="kaizen-num">K1</div>
+          <div>
+            <h3>Ergonomics Improvement — Packing Workstation</h3>
+            <div class="meta">Press Shop · Subject: Ergonomics · Process: Packing · Nov 2025</div>
+          </div>
+        </div>
+        <div class="kaizen-body">
+          <div class="ba-block before">
+            <h4>Before</h4>
+            <p>Packers used scrap CO₂ wiring boxes as improvised seating. No proper provision for sitting, causing excessive standing and bending during packing operations.</p>
+          </div>
+          <div class="ba-block after">
+            <h4>After</h4>
+            <p>Dedicated stools fabricated and installed for packing operators, eliminating excess motion and reducing fatigue. Packing efficiency improved with 30 minutes saved per day.</p>
+          </div>
+        </div>
+        <div class="kaizen-benefits">
+          <p><strong>Benefits:</strong> Operator fatigue reduced. Consistent productivity maintained while packing 35 bags/day. Ergonomic improvement helped sustain comfortable and efficient working posture. Suggested by Mr. Bibhishan Kedar · Approved by Mr. Vijay Joshi.</p>
+        </div>
+      </div>
+
+      <!-- K6 -->
+      <div class="kaizen-card">
+        <div class="kaizen-header">
+          <div class="kaizen-num">K6</div>
+          <div>
+            <h3>Deburring Elimination — Blanking Operation (30N Component)</h3>
+            <div class="meta">Press Shop · Subject: Tool Improvement · Process: Deburring · Oct 2025</div>
+          </div>
+        </div>
+        <div class="kaizen-body">
+          <div class="ba-block before">
+            <h4>Before</h4>
+            <p>After blanking, burrs were observed on component edges. A secondary manual deburring process was required — 2 days, 1 operator per activity.</p>
+          </div>
+          <div class="ba-block after">
+            <h4>After</h4>
+            <p>Punch &amp; die grinding carried out to improve tool condition at source. Burr formation eliminated during blanking itself — secondary deburring operation fully eliminated.</p>
+          </div>
+        </div>
+        <div class="kaizen-benefits">
+          <p><strong>Benefits:</strong> Burr completely eliminated · Deburring operation removed · Lead time reduced · Operator freed for value-added work. Suggested by Mr. Bibhishan Kedar · Approved by Mr. Vijay Joshi.</p>
+        </div>
+      </div>
+
+      <!-- K7 -->
+      <div class="kaizen-card">
+        <div class="kaizen-header">
+          <div class="kaizen-num">K7</div>
+          <div>
+            <h3>Deburring Elimination — Piercing Operation (30N Component)</h3>
+            <div class="meta">Press Shop · Subject: Tool Improvement · Process: Deburring · Nov 2025</div>
+          </div>
+        </div>
+        <div class="kaizen-body">
+          <div class="ba-block before">
+            <h4>Before</h4>
+            <p>Post-piercing burrs required a secondary deburring operation — 1 day, 1 operator per activity, occurring 5 times per month.</p>
+          </div>
+          <div class="ba-block after">
+            <h4>After</h4>
+            <p>Punch &amp; die grinding on piercing tool improved edge condition at source. Burr formation eliminated during piercing, removing the need for any secondary operation.</p>
+          </div>
+        </div>
+        <div class="kaizen-benefits">
+          <p><strong>Benefits:</strong> Deburring fully eliminated · Lead time reduced · Operator freed for value-added work. Suggested by Mr. Bibhishan Kedar · Approved by Mr. Vijay Joshi.</p>
+        </div>
+      </div>
+
+      <!-- K8 -->
+      <div class="kaizen-card">
+        <div class="kaizen-header">
+          <div class="kaizen-num">K8</div>
+          <div>
+            <h3>Welding Fixture Modification — Handling Time Reduction</h3>
+            <div class="meta">Press Shop · Subject: Process Modification · Process: Welding · Nov 2025</div>
+          </div>
+        </div>
+        <div class="kaizen-body">
+          <div class="ba-block before">
+            <h4>Before</h4>
+            <p>C-plate placement and screw tightening took 45 sec pre-weld + 15 sec post-weld. Total handling time: 60 sec/piece. Output: 600 pieces/day.</p>
+          </div>
+          <div class="ba-block after">
+            <h4>After</h4>
+            <p>Holding plate clamped on C-plate, reducing total handling time to 15 sec/piece. Output increased to 1,000 pieces/day — a 67% productivity improvement.</p>
+          </div>
+        </div>
+        <div class="kaizen-benefits">
+          <p><strong>Benefits:</strong> 45 sec saved/piece · 2.5 hours saved/day · 400 additional pieces/day capacity enabled. Suggested by Mr. Bibhishan Kedar · Approved by Mr. Vijay Joshi.</p>
+        </div>
+      </div>
+
+      <!-- K9 -->
+      <div class="kaizen-card">
+        <div class="kaizen-header">
+          <div class="kaizen-num">K9</div>
+          <div>
+            <h3>Safety Enhancement — Press Machine Guards</h3>
+            <div class="meta">Press Shop · Subject: Safety · Process: Safety Guards · Nov 2025</div>
+          </div>
+          <div class="savings-badge" style="background:#FFF3E0;color:#E65100;">Safety Critical</div>
+        </div>
+        <div class="kaizen-body">
+          <div class="ba-block before">
+            <h4>Before</h4>
+            <p>Press machines operating without physical safety guards — presenting a risk of operator injury from moving mechanical parts.</p>
+          </div>
+          <div class="ba-block after">
+            <h4>After</h4>
+            <p>Safety guards designed and installed on all press machines. Open electrical points identified via Red Tag and permanently closed, eliminating electrical safety hazards.</p>
+          </div>
+        </div>
+        <div class="kaizen-benefits">
+          <p><strong>Benefits:</strong> Operator safety significantly enhanced. Electrical hazards eliminated. Compliance with safety standards achieved. Suggested by Mr. Bibhishan Kedar · Approved by Mr. Vijay Joshi.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="max-w">
+    <div class="section-label" style="color:var(--orange)">Recognition</div>
+    <h2 class="section-title">Awards &amp; Achievements</h2>
+    <p class="section-desc">Industry recognition reflecting our commitment to quality and continuous improvement.</p>
+    <div class="awards-grid">
+      <div class="award-card">
+        <div class="award-icon">🥈</div>
+        <div>
+          <h3>M&amp;M Inter-Cluster Competition 2012</h3>
+          <p>First Runner-Up in the Mahindra &amp; Mahindra Inter-Cluster Supplier Competition — recognising excellence in manufacturing performance and supplier quality standards.</p>
+        </div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon">🏆</div>
+        <div>
+          <h3>Reliable Supplier Kaizen Competition 2014</h3>
+          <p>Second Runner-Up in the Reliable Autotech Supplier Kaizen Competition — honouring innovation, waste elimination, and continuous improvement initiatives at the shop floor level.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="max-w">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-desc">Reach out to our team for enquiries, partnerships, or supplier registrations.</p>
+    <div class="contact-layout">
+      <div>
+        <div class="contact-block">
+          <h3>Shrijay Udyog — Plant 1</h3>
+          <div class="contact-row">
+            <div class="contact-icon">📍</div>
+            <div class="contact-text"><strong>Address</strong>Plot No. C-34, MIDC Ambad, Nashik, Maharashtra</div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">👤</div>
+            <div class="contact-text"><strong>Director</strong>Mr. Vijay Joshi — +91 98223 12898</div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">👤</div>
+            <div class="contact-text"><strong>Key Contact</strong>Mr. Ameya Joshi — +91 92251 01988</div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-text"><strong>Email</strong>shrijay.nsk@gmail.com</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-block">
+          <h3>Vipuli Udyog — Plant 2</h3>
+          <div class="contact-row">
+            <div class="contact-icon">📍</div>
+            <div class="contact-text"><strong>Address</strong>W-197, MIDC Ambad, Nashik, Maharashtra</div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-text"><strong>Email</strong>vipuli.nsk@gmail.com</div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">🏅</div>
+            <div class="contact-text"><strong>Certification</strong>ISO 9001:2015 Certified</div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">📅</div>
+            <div class="contact-text"><strong>Established</strong>15th August 1991</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">SHRIJAY <span>UDYOG</span></div>
+  <p>© 2025 Shrijay Udyog. All rights reserved. · ISO 9001:2015 Certified · MIDC Ambad, Nashik</p>
+  <p style="font-size:0.72rem; color: rgba(176,190,197,0.5);">Plot C-34, MIDC Ambad, Nashik, Maharashtra</p>
+</footer>
+
+</body>
+</html>
